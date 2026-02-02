@@ -1,0 +1,28 @@
+<!--pages/personal/personal.wxml-->
+<view class="container">
+  <view class="personal-section">
+    <view class="section-title">基本信息</view>
+    <view class="form-item">
+      <text class="label">头像</text>
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" bindtap="changeAvatar" />
+    </view>
+    <view class="form-item">
+      <text class="label">昵称</text>
+      <input class="input" value="{{userInfo.nickName}}" placeholder="请输入昵称" bindinput="onNickNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">性别</text>
+      <picker mode="selector" range="{{genders}}" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="picker">{{genders[genderIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">生日</text>
+      <picker mode="date" value="{{birthday}}" bindchange="onBirthdayChange">
+        <view class="picker">{{birthday || '请选择生日'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <button class="save-btn" bindtap="saveInfo">保存</button>
+</view>

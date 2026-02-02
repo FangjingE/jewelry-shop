@@ -1,0 +1,74 @@
+<!--pages/order/detail/detail.wxml-->
+<view class="container">
+  <view class="order-detail">
+    <view class="order-status-bar">
+      <text class="status-text">{{orderInfo.statusText}}</text>
+      <text class="status-desc">{{orderInfo.statusDesc}}</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">收货信息</view>
+      <view class="address-info">
+        <text class="name">{{orderInfo.address.name}}</text>
+        <text class="phone">{{orderInfo.address.phone}}</text>
+        <text class="address">{{orderInfo.address.address}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">商品信息</view>
+      <view class="product-list">
+        <view class="product-item" wx:for="{{orderInfo.products}}" wx:key="id">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="product-info">
+            <text class="product-name">{{item.name}}</text>
+            <view class="product-spec">
+              <text wx:for="{{item.specs}}" wx:key="index">{{spec}}</text>
+            </view>
+            <view class="product-price-row">
+              <text class="product-price">¥{{item.price}}</text>
+              <text class="product-quantity">x{{item.quantity}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">订单信息</view>
+      <view class="info-row">
+        <text class="info-label">订单号</text>
+        <text class="info-value">{{orderInfo.orderNo}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">下单时间</text>
+        <text class="info-value">{{orderInfo.createTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">支付方式</text>
+        <text class="info-value">{{orderInfo.payMethod}}</text>
+      </view>
+    </view>
+
+    <view class="price-summary">
+      <view class="price-row">
+        <text class="price-label">商品总额</text>
+        <text class="price-value">¥{{orderInfo.totalPrice}}</text>
+      </view>
+      <view class="price-row">
+        <text class="price-label">运费</text>
+        <text class="price-value">¥{{orderInfo.shippingFee}}</text>
+      </view>
+      <view class="price-row total">
+        <text class="price-label">实付款</text>
+        <text class="price-value">¥{{orderInfo.finalPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <button class="action-btn secondary" wx:if="{{orderInfo.status === '1'}}" bindtap="cancelOrder">取消订单</button>
+    <button class="action-btn primary" wx:if="{{orderInfo.status === '1'}}" bindtap="payOrder">立即付款</button>
+    <button class="action-btn primary" wx:if="{{orderInfo.status === '3'}}" bindtap="confirmReceive">确认收货</button>
+  </view>
+</view>

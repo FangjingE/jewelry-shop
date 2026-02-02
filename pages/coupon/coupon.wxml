@@ -1,0 +1,33 @@
+<!--pages/coupon/coupon.wxml-->
+<view class="container">
+  <view class="coupon-tabs">
+    <view class="tab-item {{currentTab === 'available' ? 'active' : ''}}" bindtap="switchTab" data-tab="available">
+      可用
+    </view>
+    <view class="tab-item {{currentTab === 'used' ? 'active' : ''}}" bindtap="switchTab" data-tab="used">
+      已使用
+    </view>
+    <view class="tab-item {{currentTab === 'expired' ? 'active' : ''}}" bindtap="switchTab" data-tab="expired">
+      已过期
+    </view>
+  </view>
+
+  <scroll-view class="coupon-list" scroll-y>
+    <view wx:if="{{couponList.length === 0}}" class="empty-coupon">
+      <image class="empty-icon" src="/images/empty-coupon.png" />
+      <text class="empty-text">暂无优惠券</text>
+    </view>
+
+    <view class="coupon-item" wx:for="{{couponList}}" wx:key="id">
+      <view class="coupon-left">
+        <text class="coupon-amount">¥{{item.amount}}</text>
+        <text class="coupon-desc">{{item.description}}</text>
+      </view>
+      <view class="coupon-right">
+        <text class="coupon-name">{{item.name}}</text>
+        <text class="coupon-time">有效期至 {{item.expireTime}}</text>
+        <text class="coupon-condition">满{{item.minAmount}}元可用</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

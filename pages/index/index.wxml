@@ -1,0 +1,43 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索商品" bindinput="onSearchInput" />
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}">
+    <swiper-item wx:for="{{banners}}" wx:key="index">
+      <image class="swiper-image" src="{{item.image}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类导航 -->
+  <view class="category-nav">
+    <view class="nav-item" wx:for="{{categories}}" wx:key="index" bindtap="goToCategory" data-id="{{item.id}}">
+      <image class="nav-icon" src="{{item.icon}}" />
+      <text class="nav-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-section">
+    <view class="section-title">热门推荐</view>
+    <view class="product-list">
+      <view class="product-item" wx:for="{{products}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-price-row">
+            <text class="product-price">¥{{item.price}}</text>
+            <text class="product-original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+          </view>
+          <text class="product-sales">已售{{item.sales}}件</text>
+        </view>
+        <view class="add-cart-btn" catchtap="addToCart" data-item="{{item}}">
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
